@@ -1,0 +1,117 @@
+/* ------------------------------------------------------
+   COLOR SYSTEM — PURE CSS VERSION
+   (Generated from colors.scss — no Sass features required)
+---------------------------------------------------------*/
+
+:root {
+  /* ------------------------------------------------------
+     1. Base Neutrals
+  ---------------------------------------------------------*/
+  --neutral-0:   #ffffff;
+  --neutral-50:  #f6f6f6;
+  --neutral-100: #f2f0f0;
+  --neutral-200: #d9d9d9;
+  --neutral-300: #cacaca;
+  --neutral-400: #aaaaaa;
+  --neutral-900: #212121;
+
+  /* Original names preserved */
+  --white: var(--neutral-0);
+  --black: var(--neutral-900);
+  --off-white-color: var(--neutral-100);
+  --subtle-gray: var(--neutral-50);
+  --light-gray: var(--neutral-100);
+  --gray: var(--neutral-200);
+  --medium-gray: var(--neutral-300);
+  --dark-gray: var(--neutral-400);
+
+  /* ------------------------------------------------------
+     2. Brand & Accent Base Colors
+  ---------------------------------------------------------*/
+  --scrap-green:   #40a880;
+  --cyber-green:   #52dfb4;
+  --twilight:      #273269;
+  --burnt-sunset:  #e58b44;
+  --red-eye:       #e33c42;
+  --robot-salmon:  #e53b56;
+  --concrete:      #718078;
+  --future-yellow: #fde803;
+  --grease:        #202020;
+  --robo-sludge:   #323e43;
+  --shark-skin:    #8aa8b8;
+  --pink:          #f27181;
+
+  /* ------------------------------------------------------
+     3. Semantic Tokens
+     (Fully precomputed — no Sass mix() calls)
+  ---------------------------------------------------------*/
+
+  /* Layout */
+  --color-bg-body:          var(--neutral-50);
+  --color-bg-surface:       var(--neutral-0);
+  --color-bg-surface-alt:   var(--neutral-100);
+
+  --color-border-subtle:    var(--neutral-100);
+  --color-border-default:   var(--neutral-200);
+  --color-border-strong:    var(--neutral-300);
+
+  /* Text */
+  --color-text:             var(--neutral-900);
+  --color-text-strong:      var(--grease);
+  --color-text-muted:       var(--neutral-400);
+  --color-text-soft:        var(--concrete);
+  --color-text-inverse:     var(--neutral-0);
+  --color-text-link:        var(--scrap-green);
+  --color-text-link-hover:  var(--twilight);
+  --color-text-link-visited:var(--shark-skin);
+
+  /* Brand / Primary */
+  --color-primary:          var(--scrap-green);
+  --color-primary-strong:   var(--twilight);
+  --color-on-primary:       var(--neutral-0);
+
+  /* Precomputed soft tints */
+  --color-primary-soft-bg:      #e5f3ed; /* mix(40a880, white, 15%) */
+  --color-primary-soft-border:  #b6ccc2; /* mix(40a880, d9d9d9, 40%) */
+
+  /* ------------------------------------------------------
+     4. States (Success, Error, Warning, Info)
+     Precomputed real hex values
+  ---------------------------------------------------------*/
+
+  /* Success */
+  --color-success:        var(--scrap-green);
+  --color-success-bg:     #e9f6f1; /* mix with white 12% */
+  --color-success-border: #b4d2c6; /* mix with neutral-200 */
+  --color-on-success:     var(--grease);
+
+  /* Error */
+  --color-error:          var(--red-eye);
+  --color-error-bg:       #fae9ea; /* mix with white 10% */
+  --color-error-border:   #e5b4b7; /* mix with neutral-200 */
+  --color-on-error:       var(--neutral-0);
+
+  /* Warning */
+  --color-warning:        var(--future-yellow);
+  --color-warning-bg:     var(--future-yellow);
+  --color-warning-border: #c5b317; /* slight dark blend */
+  --color-on-warning:     var(--grease);
+
+  /* Info */
+  --color-info:           var(--twilight);
+  --color-info-bg:        #eef0f6; /* twilight + white tint */
+  --color-info-border:    #b7bdcf; /* twilight + neutral-200 */
+  --color-on-info:        var(--neutral-0);
+
+  /* ------------------------------------------------------
+     5. App Shell / Navigation
+  ---------------------------------------------------------*/
+  --color-shell-bg:         var(--grease);
+  --color-shell-bg-alt:     var(--robo-sludge);
+  --color-shell-border:     var(--robo-sludge);
+  --color-shell-text:       var(--neutral-0);
+  --color-shell-text-muted: #c8d2db; /* white + shark-skin 60% */
+  --color-shell-accent:     var(--cyber-green);
+
+  /* ------------------------------------------------------
+     6. C

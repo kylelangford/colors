@@ -1,0 +1,258 @@
+// colors.scss
+//
+// Design Tokens & Color System for Web Apps
+// ----------------------------------------
+// Sections:
+//  1. Base Palette (original colors + structured neutrals)
+//  2. Semantic Tokens (what components should actually use)
+//  3. Component-Oriented Aliases (buttons, forms, alerts)
+//  4. Optional CSS Custom Properties (:root export)
+//
+// Notes:
+//  - Prefer semantic tokens ($color-*) in app styles.
+//  - Keep base palette usage mostly inside this file to
+//    preserve flexibility if you tweak the brand later.
+
+// ------------------------------------------------------
+// 1. Base Palette
+// ------------------------------------------------------
+
+// Structured neutrals
+$neutral-0:   #ffffff !default; // pure white
+$neutral-50:  #f6f6f6 !default; // subtle app background
+$neutral-100: #f2f0f0 !default; // cards, panels
+$neutral-200: #d9d9d9 !default; // borders, dividers
+$neutral-300: #cacaca !default; // disabled backgrounds
+$neutral-400: #aaaaaa !default; // muted text, icons
+$neutral-900: #212121 !default; // main text ("black")
+
+// Original naming aliases (optional; for familiarity)
+$white:           $neutral-0 !default;
+$black:           $neutral-900 !default;
+$off-white-color: $neutral-100 !default;
+$subtle-gray:     $neutral-50 !default;
+$light-gray:      $neutral-100 !default;
+$gray:            $neutral-200 !default;
+$medium-gray:     $neutral-300 !default;
+$dark-gray:       $neutral-400 !default;
+
+// Brand / accent base colors
+$scrap-green:   #40a880 !default; // primary brand / success
+$cyber-green:   #52dfb4 !default; // secondary accent
+$twilight:      #273269 !default; // strong accent, headings/links
+$burnt-sunset:  #e58b44 !default; // highlights, secondary CTAs
+$red-eye:       #e33c42 !default; // danger / error
+$robot-salmon:  #e53b56 !default; // optional alt-danger / decorative
+$concrete:      #718078 !default; // muted text, neutral actions
+$future-yellow: #fde803 !default; // warnings (bg)
+$grease:        #202020 !default; // dark shell / footer
+$robo-sludge:   #323e43 !default; // dark panels, alt shell
+$shark-skin:    #8aa8b8 !default; // info, badges
+$pink:          #f27181 !default; // playful tags/badges
+
+// ------------------------------------------------------
+// 2. Semantic Tokens (use these in your components)
+// ------------------------------------------------------
+
+// 2.1 Layout / Surfaces
+$color-bg-body:          $neutral-50 !default;   // main app background
+$color-bg-surface:       $neutral-0 !default;    // cards, sheets
+$color-bg-surface-alt:   $neutral-100 !default;  // subtle panels/inset sections
+
+$color-border-subtle:    $neutral-100 !default;
+$color-border-default:   $neutral-200 !default;
+$color-border-strong:    $neutral-300 !default;
+
+// 2.2 Text & Icons
+$color-text:             $neutral-900 !default;  // body text
+$color-text-strong:      $grease !default;       // headings on light backgrounds
+$color-text-muted:       $neutral-400 !default;  // hints, timestamps
+$color-text-soft:        $concrete !default;     // labels, neutral status
+
+$color-text-inverse:     $neutral-0 !default;    // on dark shells/primary buttons
+$color-text-link:        $scrap-green !default;
+$color-text-link-hover:  $twilight !default;
+$color-text-link-visited:$shark-skin !default;
+
+// 2.3 Brand / Primary
+$color-primary:          $scrap-green !default;
+$color-primary-strong:   $twilight !default;     // high-contrast variant
+$color-on-primary:       $neutral-0 !default;
+
+// Derived tints/soft backgrounds
+$color-primary-soft-bg:      mix($scrap-green, $neutral-0, 15%) !default;
+$color-primary-soft-border:  mix($scrap-green, $neutral-200, 40%) !default;
+
+// 2.4 Feedback / States
+
+// Success
+$color-success:          $scrap-green !default;
+$color-success-bg:       mix($scrap-green, $neutral-0, 12%) !default;
+$color-success-border:   mix($scrap-green, $neutral-200, 40%) !default;
+$color-on-success:       $grease !default;
+
+// Error
+$color-error:            $red-eye !default;
+$color-error-bg:         mix($red-eye, $neutral-0, 10%) !default;
+$color-error-border:     mix($red-eye, $neutral-200, 40%) !default;
+$color-on-error:         $neutral-0 !default;
+
+// Warning (yellow should be background, not main text)
+$color-warning:          $future-yellow !default;
+$color-warning-bg:       $future-yellow !default;
+$color-warning-border:   mix($grease, $future-yellow, 15%) !default;
+$color-on-warning:       $grease !default;
+
+// Info
+$color-info:             $twilight !default;
+$color-info-bg:          mix($twilight, $neutral-0, 10%) !default;
+$color-info-border:      mix($twilight, $neutral-200, 40%) !default;
+$color-on-info:          $neutral-0 !default;
+
+// 2.5 App Shell / Navigation
+$color-shell-bg:         $grease !default;       // top nav, primary shell
+$color-shell-bg-alt:     $robo-sludge !default;  // sidebar, alt shell
+$color-shell-border:     $robo-sludge !default;
+$color-shell-text:       $neutral-0 !default;
+$color-shell-text-muted: mix($neutral-0, $shark-skin, 60%) !default;
+$color-shell-accent:     $cyber-green !default;
+
+// ------------------------------------------------------
+// 3. Component-Oriented Aliases
+// ------------------------------------------------------
+
+// 3.1 Buttons
+$btn-primary-bg:            $color-primary !default;
+$btn-primary-text:          $color-on-primary !default;
+$btn-primary-border:        $color-primary !default;
+$btn-primary-bg-hover:      mix($color-primary-strong, $color-primary, 60%) !default;
+
+$btn-secondary-bg:          $color-bg-surface !default;
+$btn-secondary-text:        $color-primary !default;
+$btn-secondary-border:      $color-primary !default;
+$btn-secondary-bg-hover:    $color-primary-soft-bg !default;
+
+$btn-ghost-bg:              $color-bg-surface !default;
+$btn-ghost-text:            $color-text !default;
+$btn-ghost-border:          $color-border-default !default;
+$btn-ghost-bg-hover:        $color-bg-surface-alt !default;
+
+$btn-danger-bg:             $color-error !default;
+$btn-danger-text:           $color-on-error !default;
+$btn-danger-border:         $color-error !default;
+$btn-danger-bg-hover:       mix($color-error, #000000, 10%) !default;
+
+// 3.2 Forms
+$input-bg:                  $color-bg-surface !default;
+$input-border:              $color-border-default !default;
+$input-border-hover:        $color-border-strong !default;
+$input-border-focus:        $color-primary !default;
+$input-border-error:        $color-error !default;
+$input-text:                $color-text !default;
+$input-placeholder:         $color-text-muted !default;
+$input-label:               $color-text-soft !default;
+$input-helper-text:         $color-text-muted !default;
+$input-error-text:          $color-error !default;
+$input-disabled-bg:         $neutral-100 !default;
+$input-disabled-text:       $neutral-300 !default;
+
+// 3.3 Alerts / Banners
+$alert-success-bg:          $color-success-bg !default;
+$alert-success-border:      $color-success-border !default;
+$alert-success-icon:        $color-success !default;
+$alert-success-text:        $color-on-success !default;
+
+$alert-error-bg:            $color-error-bg !default;
+$alert-error-border:        $color-error-border !default;
+$alert-error-icon:          $color-error !default;
+$alert-error-text:          $color-text !default;
+
+$alert-warning-bg:          $color-warning-bg !default;
+$alert-warning-border:      $color-warning-border !default;
+$alert-warning-icon:        $color-warning !default;
+$alert-warning-text:        $color-on-warning !default;
+
+$alert-info-bg:             $color-info-bg !default;
+$alert-info-border:         $color-info-border !default;
+$alert-info-icon:           $color-info !default;
+$alert-info-text:           $color-text !default;
+
+// 3.4 Badges / Pills / Chips
+$badge-neutral-bg:          $color-bg-surface-alt !default;
+$badge-neutral-text:        $color-text-soft !default;
+
+$badge-info-bg:             mix($shark-skin, $neutral-0, 15%) !default;
+$badge-info-text:           $twilight !default;
+
+$badge-success-bg:          $color-success-bg !default;
+$badge-success-text:        $color-success !default;
+
+$badge-error-bg:            $color-error-bg !default;
+$badge-error-text:          $color-error !default;
+
+$badge-pill-soft-pink-bg:   mix($pink, $neutral-0, 18%) !default;
+$badge-pill-soft-pink-text: $pink !default;
+
+// ------------------------------------------------------
+// 4. Optional CSS Custom Properties Export
+//    (for JS theming / non-Sass environments)
+// ------------------------------------------------------
+//
+// If you don’t need runtime theming, you can comment this section out.
+
+:root {
+  /* Layout */
+  --color-bg-body:          #{$color-bg-body};
+  --color-bg-surface:       #{$color-bg-surface};
+  --color-bg-surface-alt:   #{$color-bg-surface-alt};
+
+  --color-border-subtle:    #{$color-border-subtle};
+  --color-border-default:   #{$color-border-default};
+  --color-border-strong:    #{$color-border-strong};
+
+  /* Text */
+  --color-text:             #{$color-text};
+  --color-text-strong:      #{$color-text-strong};
+  --color-text-muted:       #{$color-text-muted};
+  --color-text-soft:        #{$color-text-soft};
+  --color-text-inverse:     #{$color-text-inverse};
+  --color-text-link:        #{$color-text-link};
+  --color-text-link-hover:  #{$color-text-link-hover};
+  --color-text-link-visited:#{$color-text-link-visited};
+
+  /* Brand / primary */
+  --color-primary:          #{$color-primary};
+  --color-primary-strong:   #{$color-primary-strong};
+  --color-primary-soft-bg:  #{$color-primary-soft-bg};
+  --color-primary-soft-border:#{$color-primary-soft-border};
+  --color-on-primary:       #{$color-on-primary};
+
+  /* States */
+  --color-success:          #{$color-success};
+  --color-success-bg:       #{$color-success-bg};
+  --color-success-border:   #{$color-success-border};
+  --color-on-success:       #{$color-on-success};
+
+  --color-error:            #{$color-error};
+  --color-error-bg:         #{$color-error-bg};
+  --color-error-border:     #{$color-error-border};
+  --color-on-error:         #{$color-on-error};
+
+  --color-warning:          #{$color-warning};
+  --color-warning-bg:       #{$color-warning-bg};
+  --color-warning-border:   #{$color-warning-border};
+  --color-on-warning:       #{$color-on-warning};
+
+  --color-info:             #{$color-info};
+  --color-info-bg:          #{$color-info-bg};
+  --color-info-border:      #{$color-info-border};
+  --color-on-info:          #{$color-on-info};
+
+  /* Shell */
+  --color-shell-bg:         #{$color-shell-bg};
+  --color-shell-bg-alt:     #{$color-shell-bg-alt};
+  --color-shell-border:     #{$color-shell-border};
+  --color-shell-text:       #{$color-shell-text};
+  --color-shell-text-muted: #{$color-shell-text-muted};
+  --color-shell-accent:     #{$color-shell-accent};
+}
